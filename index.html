@@ -196,6 +196,27 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pill span{font:500 20px var(--mono);color:var(--coral);letter-spacing:.08em}
 .s-pod .facts{position:absolute;left:120px;bottom:170px;width:460px;font-size:30px;line-height:1.42;color:var(--soft)}
 
+/* proporção áurea na orca */
+.s-pod .ow{position:absolute;left:1020px;top:330px;width:420px}
+.s-pod .oz{position:relative;transform-origin:50% 50%;transition:transform 1.3s var(--swim)}
+.s-pod .ow .orca{position:static;display:block;width:100%;left:auto;top:auto}
+.s-pod svg.gold{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.s-pod svg.gold path{fill:none;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--swim)}
+.s-pod svg.gold .g{stroke:rgba(242,242,242,.7);stroke-width:1.5}
+.s-pod svg.gold .r{stroke:#F2F2F2;stroke-width:2.5}
+.s-pod svg.gold .sp{stroke:#F2F2F2;stroke-width:3.5;transition-duration:2.6s}
+.s-pod svg.gold .sph{stroke:#0D0D0D;stroke-width:8;opacity:.85;transition-duration:2.6s}
+.s-pod svg.gold .gh{stroke:rgba(13,13,13,.6);stroke-width:4}
+.s-pod.s6 svg.gold path{stroke-dashoffset:0}
+.s-pod.s6 .oz{transform:translate(-90px,40px) scale(1.6)}
+.s-pod #pills .pill,.s-pod svg.lines{transition:opacity .5s var(--out),transform .9s var(--out)}
+.s-pod.s6 #pills .pill{opacity:0;transform:translateY(-14px)}
+.s-pod.s6 svg.lines{opacity:0}
+.s-pod .phi{position:absolute;left:880px;top:900px;width:700px;display:grid;gap:6px;text-align:center;opacity:0;transform:translateY(16px);transition:opacity .6s var(--out) 0s,transform .8s var(--out) 0s}
+.s-pod .phi b{font-size:44px;font-weight:850;letter-spacing:-.02em}
+.s-pod .phi span{font:500 20px var(--mono);color:var(--coral);letter-spacing:.08em;text-transform:uppercase}
+.s-pod.s6 .phi{opacity:1;transform:none;transition-delay:2.4s}
+
 /* ═════════ 03 · CORES ═════════ */
 .s-col .tri{position:absolute;inset:0;display:flex}
 .s-col .p{position:relative;flex:1;transition:flex 1s var(--out);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;padding:0 56px 190px;text-align:left}
@@ -433,10 +454,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .s-qa .facts div{border-top:3px solid rgba(242,242,242,.25);padding-top:16px}
 .s-qa .facts b{display:block;font-size:64px;font-weight:900;letter-spacing:-.04em;line-height:1}
 .s-qa .facts span{font-size:26px;color:var(--soft)}
-.s-qa .scrum{position:absolute;left:120px;right:120px;bottom:160px;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
-.s-qa .scrum div{border-top:4px solid var(--coral);padding:16px 22px 0 0;display:grid;gap:6px}
-.s-qa .scrum em{font-style:normal;font:500 22px var(--mono);color:var(--coral)}
-.s-qa .scrum b{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.015em}
+.s-qa .facts .ph{font:500 22px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+.s-qa .facts .ph b{display:inline;font:inherit;letter-spacing:inherit;color:#F2F2F2;font-weight:700}
+.s-qa .tbar{position:absolute;left:120px;right:120px;bottom:150px;display:grid;gap:18px}
+.s-qa .tbar .seg{display:flex;height:34px;gap:4px}
+.s-qa .tbar .seg i{flex:var(--w) 0 0;border-radius:6px;transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--out)}
+.s-qa.on .tbar .seg i{transform:none;transition-delay:1.1s}
+.s-qa.on .tbar .seg i.kb{transition-delay:1.35s}.s-qa.on .tbar .seg i.kc{transition-delay:1.55s}
+.s-qa .tbar .seg .ka{background:var(--coral)}
+.s-qa .tbar .seg .kb{background:repeating-linear-gradient(135deg,var(--coral) 0 8px,rgba(255,50,49,.35) 8px 16px)}
+.s-qa .tbar .seg .kc{background:rgba(242,242,242,.2)}
+.s-qa .tbar .lg{display:flex;gap:40px;font-size:26px;color:var(--soft);align-items:center}
+.s-qa .tbar .lg span{display:flex;align-items:center;gap:12px}
+.s-qa .tbar .lg span:not(.t)::before{content:"";width:22px;height:22px;border-radius:5px}
+.s-qa .tbar .lg span.ka::before{background:var(--coral)}
+.s-qa .tbar .lg span.kb::before{background:repeating-linear-gradient(135deg,var(--coral) 0 5px,rgba(255,50,49,.35) 5px 10px)}
+.s-qa .tbar .lg span.kc::before{background:rgba(242,242,242,.2)}
+.s-qa .tbar .lg b{color:#F2F2F2;font-weight:850}
+.s-qa .tbar .lg .t{margin-left:auto;font-size:30px}
 
 /* ═════════ 19 · CRONOGRAMA ═════════ */
 .s-tl .head{position:absolute;left:120px;top:140px;width:1100px;display:grid;gap:20px}
@@ -597,6 +632,177 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 .rot{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;background:var(--coral);color:#fff;font:500 13px var(--mono);padding:8px 12px;border-radius:99px;display:none}
 @media (orientation:portrait) and (max-width:700px){.rot{display:block}}
+
+/* ── revisão 30/11 ── */
+.zscr{background:#fff}
+.zcam{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;transition:transform 1.4s cubic-bezier(.45,.05,.15,1)}
+.zcam img{position:static!important;width:100%!important;height:auto!important;display:block}
+.zbox{position:absolute;border-radius:10px;opacity:0;transition:opacity .5s,left 1.4s cubic-bezier(.45,.05,.15,1),top 1.4s cubic-bezier(.45,.05,.15,1),width 1.4s cubic-bezier(.45,.05,.15,1),height 1.4s cubic-bezier(.45,.05,.15,1)}
+.zbox.in{opacity:1}
+.s-anat .zlist{position:absolute;left:1210px;top:290px;width:600px;list-style:none;counter-reset:z}
+.s-anat .zlist li{position:relative;padding:14px 0 14px 70px;border-top:2px solid var(--line);opacity:.3;transition:opacity .5s;cursor:pointer}
+.s-anat .zlist li::before{counter-increment:z;content:counter(z);position:absolute;left:0;top:14px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 24px var(--sans);background:rgba(242,242,242,.12)}
+.s-anat .zlist li.act{opacity:1}
+.s-anat .zlist li.act::before{background:var(--coral);color:#fff}
+.s-anat .zlist li b{display:block;font-size:36px;font-weight:850;letter-spacing:-.02em;line-height:1.1}
+.s-anat .zlist li p{font-size:24px;line-height:1.35;color:var(--soft);max-height:0;overflow:hidden;transition:max-height .7s var(--out),margin .5s}
+.s-anat .zlist li.act p{max-height:120px;margin-top:6px}
+.s-anat .zlist.all li{opacity:1}
+.s-anat .demo{transition:opacity .4s}
+.s-anat.zoom .demo{opacity:0}
+.s-arch .flow{top:400px;height:270px}
+.s-arch .node{width:372px;height:240px;padding:26px}
+.s-arch .node b{font-size:54px}
+.s-arch .node span{font-size:25px}
+.s-arch .wire{top:118px}
+.s-arch .detail{position:absolute;left:120px;right:120px;top:688px;font-size:30px;line-height:1.35;color:var(--soft);min-height:84px}
+.s-arch .sec{position:absolute;left:120px;right:120px;bottom:130px;display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+.s-arch .sec .lab{grid-column:1/-1;font:500 20px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--coral)}
+.s-arch .sec div{border-top:3px solid rgba(242,242,242,.25);padding-top:14px;display:grid;gap:6px}
+.s-arch .sec b{font-size:32px;font-weight:850;letter-spacing:-.02em}
+.s-arch .sec span{font-size:24px;line-height:1.3;color:var(--soft)}
+.s-qa .big{font-size:300px}
+.s-qa .cap1{top:470px}
+.s-work .bg img{transition:opacity 1.4s ease}
+.s-os .win .scr,.s-ins .win .scr{aspect-ratio:1792/1002}
+.s-os .steps li{padding:10px 0}
+.s-os .steps li em{font-size:44px}
+.s-os .steps li b{font-size:32px}
+.s-os .steps{top:420px}
+.s-ins .win{left:1000px;width:800px}
+.s-ins .note{left:1000px;width:800px}
+
+/* ── cenas novas 30/11 ── */
+.nh{position:absolute;left:120px;top:140px;width:1100px;display:grid;gap:18px}
+.nh .lede{font-size:30px;max-width:30em}
+.phone.nn::before{display:none}
+.phone.nn .s img{padding-top:0}
+.dev{display:inline-block;font:500 20px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--coral);border:2px solid var(--coral);border-radius:99px;padding:4px 14px}
+/* documentação */
+.s-doc .chap6{position:absolute;left:120px;top:500px;width:1100px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.s-doc .chap6>div{border-top:3px solid var(--ink);padding-top:14px;display:grid;gap:6px;align-content:start}
+.s-doc .chap6 em{font:500 20px var(--mono);font-style:normal;color:var(--coral)}
+.s-doc .chap6 b{font-size:32px;font-weight:850;letter-spacing:-.02em;line-height:1.05}
+.s-doc .chap6 p{font-size:23px;line-height:1.35;color:var(--soft)}
+.s-doc .qrc{position:absolute;left:1330px;top:150px;width:470px;background:#fff;border-radius:28px;padding:34px;display:grid;justify-items:center;gap:12px;box-shadow:0 40px 80px -30px rgba(13,13,13,.35),0 0 0 2px rgba(13,13,13,.06)}
+.s-doc .qrc img{width:380px;height:380px;image-rendering:pixelated}
+.s-doc .qrc b{font-size:30px;font-weight:850;letter-spacing:-.02em;text-align:center;line-height:1.15}
+.s-doc .qrc span{font:500 20px var(--mono);color:#555;text-align:center}
+.s-doc .apx{position:absolute;left:1330px;top:790px;width:470px;font-size:24px;line-height:1.4;color:var(--soft)}
+.s-doc .apx b{color:var(--ink)}
+/* scrum na prática */
+.s-scrum .tl6{position:absolute;left:120px;right:120px;top:450px;display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.s-scrum .tl6>div{border-top:4px solid var(--coral);padding-top:16px;display:grid;gap:8px;align-content:start}
+.s-scrum .tl6 em{font-style:normal;font-weight:900;font-size:50px;line-height:.9;color:var(--coral);letter-spacing:-.04em}
+.s-scrum .tl6 b{font-size:30px;font-weight:850;letter-spacing:-.02em;line-height:1.08}
+.s-scrum .tl6 p{font-size:23px;line-height:1.35;color:var(--soft)}
+.s-scrum .gain{position:absolute;left:120px;right:120px;bottom:140px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.s-scrum .gain .lab{font:500 20px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-right:10px}
+.s-scrum .gain span:not(.lab){font-size:24px;font-weight:700;padding:10px 20px;border-radius:12px;box-shadow:inset 0 0 0 2px rgba(242,242,242,.35)}
+/* modelo scrum */
+.s-scrum2 .note{position:absolute;right:120px;top:170px;width:560px;font-size:24px;line-height:1.4;color:var(--soft);text-align:right}
+.s-scrum2 .flow6{position:absolute;left:120px;right:120px;top:390px;height:470px;display:grid;grid-template-columns:repeat(6,1fr);gap:40px}
+.s-scrum2 .st{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:12px;border-radius:20px;padding:20px 18px;background:#fff;box-shadow:0 0 0 2px rgba(13,13,13,.1);transition:box-shadow .4s,transform .5s var(--out),opacity .4s}
+.s-scrum2.s1 .st{opacity:.4}
+.s-scrum2 .st.act{opacity:1;box-shadow:0 0 0 4px var(--coral),0 24px 50px -24px rgba(255,50,49,.5);transform:translateY(-8px)}
+.s-scrum2 .st.done{opacity:1}
+.s-scrum2 .st::after{content:"";position:absolute;right:-34px;top:50%;width:28px;height:4px;background:var(--ink);opacity:.5}
+.s-scrum2 .st:last-child::after{display:none}
+.s-scrum2 .st::before{content:"";position:absolute;right:-36px;top:calc(50% - 8px);border:10px solid transparent;border-left:12px solid var(--ink);opacity:.5;transform:translateX(10px)}
+.s-scrum2 .st:last-child::before{display:none}
+.s-scrum2 .st b{font-size:28px;font-weight:850;letter-spacing:-.02em;line-height:1.05}
+.s-scrum2 .st b small{display:block;font:500 18px var(--mono);color:var(--coral);letter-spacing:.06em;margin-bottom:6px}
+.s-scrum2 .st p{font-size:21px;line-height:1.3;color:var(--soft)}
+.s-scrum2 .cards{display:grid;gap:8px;align-content:start}
+.s-scrum2 .cards i{font-style:normal;font-size:19px;font-weight:600;padding:8px 10px;border-radius:8px;background:#F2F2F2;box-shadow:inset 3px 0 0 var(--coral)}
+.s-scrum2 .kb{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;align-content:start}
+.s-scrum2 .kb span{font:500 14px var(--mono);text-align:center;color:#666}
+.s-scrum2 .kb i{display:block;height:26px;border-radius:6px;background:#F2F2F2;box-shadow:inset 3px 0 0 #bbb}
+.s-scrum2 .kb i.r{box-shadow:inset 3px 0 0 var(--coral)}
+.s-scrum2 .kb i.g{box-shadow:inset 3px 0 0 #22A55A}
+.s-scrum2 .bar{height:16px;border-radius:9px;background:#eee;overflow:hidden}
+.s-scrum2 .bar i{display:block;height:100%;width:65%;background:var(--coral);border-radius:9px}
+.s-scrum2 .ok{width:80px;height:80px;border-radius:50%;background:#22A55A;color:#fff;display:grid;place-items:center;font-size:44px;font-weight:900}
+.s-scrum2 .loop{position:absolute;left:220px;right:220px;top:880px;height:70px;border:4px dashed rgba(13,13,13,.35);border-top:0;border-radius:0 0 40px 40px}
+.s-scrum2 .loop span{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:var(--smoke);padding:0 18px;font-size:24px;font-weight:600;white-space:nowrap}
+/* app: experiência */
+.s-cexp .phone{left:1220px;top:110px;width:400px}
+.s-cexp .hl{position:absolute;left:3%;right:3%;border-radius:14px;box-shadow:0 0 0 4px var(--coral),0 0 0 2000px rgba(13,13,13,.35);transition:top .9s var(--out),height .9s var(--out),opacity .4s;opacity:0;pointer-events:none}
+.s-cexp .hl.in{opacity:1}
+.s-cexp .ls6{position:absolute;left:120px;top:440px;width:960px;list-style:none;counter-reset:e}
+.s-cexp .ls6 li{position:relative;padding:12px 0 12px 70px;border-top:2px solid var(--line);opacity:.35;transition:opacity .4s;cursor:pointer}
+.s-cexp .ls6 li::before{counter-increment:e;content:counter(e);position:absolute;left:0;top:12px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 24px var(--sans);background:rgba(13,13,13,.08)}
+.s-cexp .ls6 li.act{opacity:1}
+.s-cexp .ls6 li.act::before{background:var(--coral);color:#fff}
+.s-cexp .ls6 li b{display:block;font-size:34px;font-weight:850;letter-spacing:-.02em}
+.s-cexp .ls6 li p{font-size:24px;line-height:1.35;color:var(--soft);max-height:0;overflow:hidden;transition:max-height .6s var(--out)}
+.s-cexp .ls6 li.act p{max-height:90px;margin-top:4px}
+.s-cexp .ls6.all li{opacity:1}
+/* app: funcionalidades em pares */
+.duo2{position:absolute;left:120px;right:120px;top:370px;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.duo2>div{position:relative;height:620px}
+.duo2 .phone{left:0;top:0;width:286px}
+.duo2 .tx{position:absolute;left:330px;top:10px;right:0;display:grid;gap:12px}
+.duo2 .tx b{font-size:40px;font-weight:850;letter-spacing:-.025em;line-height:1.05}
+.duo2 .tx p{font-size:25px;line-height:1.38;color:var(--soft)}
+.duo2 .tx p strong{color:var(--fg);font-weight:700}
+.duo2 .tx .k{font:500 19px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin-top:6px}
+/* app: orçamentos */
+.s-cf2 .phone{left:120px;top:330px;width:300px}
+.s-cf2 .tx{position:absolute;left:480px;top:340px;width:620px;display:grid;gap:10px}
+.s-cf2 .tx .k{font:500 19px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin-top:10px}
+.s-cf2 .tx p{font-size:26px;line-height:1.38;color:var(--soft)}
+.s-cf2 .tx p b{color:var(--ink)}
+.s-cf2 .win{left:1160px;top:400px;width:640px}
+.s-cf2 .win .scr{aspect-ratio:1792/1002}
+.s-cf2 .wcap{position:absolute;left:1160px;top:822px;width:640px;font-size:23px;line-height:1.35;color:var(--soft)}
+.s-cf2 .wcap b{color:var(--ink)}
+/* app: em desenvolvimento */
+.s-cdev .row5{position:absolute;left:120px;right:120px;top:360px;display:grid;grid-template-columns:repeat(5,1fr);gap:40px;justify-items:center}
+.s-cdev .row5>div{position:relative;width:230px;height:600px}
+.s-cdev .row5 .phone{left:0;top:0;width:230px}
+.s-cdev .row5 p{position:absolute;left:-20px;right:-20px;top:515px;text-align:center;font-size:22px;line-height:1.3;color:var(--soft)}
+.s-cdev .row5 p b{display:block;font-size:26px;font-weight:850;color:var(--fg);letter-spacing:-.015em}
+/* app: fluxo */
+.s-cflow .row4{position:absolute;left:190px;right:190px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:90px}
+.s-cflow .row4>div{position:relative;height:720px;transition:opacity .45s,transform .6s var(--out)}
+.s-cflow.s1 .row4>div{opacity:.4}
+.s-cflow .row4>div.act{opacity:1;transform:translateY(-14px)}
+.s-cflow .row4>div.done{opacity:1}
+.s-cflow .row4 .phone{left:0;top:0;width:250px}
+.s-cflow .row4>div::after{content:"→";position:absolute;right:-30px;top:230px;font-size:54px;font-weight:900;color:#fff}
+.s-cflow .row4>div:last-child::after{display:none}
+.s-cflow .row4 .lb{position:absolute;left:0;top:560px;width:300px;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;align-items:center}
+.s-cflow .row4 .lb em{grid-row:1/3;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--coral);display:grid;place-items:center;font:900 26px var(--sans);font-style:normal}
+.s-cflow .row4 .lb b{font-size:30px;font-weight:850;color:#fff}
+.s-cflow .row4 .lb span{font-size:22px;line-height:1.25;color:#fff}
+.s-cflow .end{position:absolute;right:120px;top:130px;width:700px;background:#fff;color:var(--ink);border-radius:22px;padding:26px 30px;font-size:27px;line-height:1.35;font-weight:600;box-shadow:0 30px 60px -24px rgba(0,0,0,.45)}
+.s-cflow .end b{color:var(--coral)}
+/* app: integração */
+.s-cint .net{position:absolute;left:120px;right:120px;top:380px;height:230px}
+.s-cint .nd{position:absolute;top:0;width:288px;height:210px;border:3px solid rgba(242,242,242,.35);border-radius:22px;padding:20px;display:grid;align-content:start;gap:8px;background:rgba(13,13,13,.75);transition:border-color .3s}
+.s-cint .nd.db{border-color:var(--coral);background:rgba(255,50,49,.12)}
+.s-cint .nd small{font:500 19px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+.s-cint .nd b{font-size:36px;font-weight:850;letter-spacing:-.025em;line-height:1.02}
+.s-cint .nd span{font-size:22px;line-height:1.3;color:var(--soft)}
+.s-cint .net .wire{top:100px}
+.s-cint .fl3{position:absolute;left:120px;right:120px;top:670px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.s-cint .fl3>div{border-top:4px solid rgba(242,242,242,.25);padding-top:16px;display:grid;gap:8px;transition:border-color .4s,opacity .4s}
+.s-cint .fl3>div.act{border-color:var(--coral)}
+.s-cint .fl3 em{font-style:normal;font:500 20px var(--mono);color:var(--coral)}
+.s-cint .fl3 b{font-size:34px;font-weight:850;letter-spacing:-.02em}
+.s-cint .fl3 p{font-size:24px;line-height:1.38;color:var(--soft)}
+.s-cint .foot{position:absolute;left:120px;right:120px;bottom:130px;font-size:24px;color:var(--soft)}
+.s-cint .foot b{color:var(--fg)}
+/* app: benefícios */
+.s-cben .two{position:absolute;left:120px;right:120px;top:400px;display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.s-cben .two>div{border-top:4px solid var(--ink);padding-top:18px}
+.s-cben .two>div:last-child{border-color:var(--coral)}
+.s-cben h3{font-size:40px;font-weight:850;letter-spacing:-.025em;margin-bottom:14px}
+.s-cben ul{list-style:none;display:grid;gap:12px}
+.s-cben li{font-size:27px;line-height:1.35;display:grid;grid-template-columns:40px 1fr}
+.s-cben li::before{content:"✓";color:#22A55A;font-weight:900}
+.s-cben li b{font-weight:800}
 </style>
 </head>
 <body>
@@ -628,14 +834,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </section>
 
 <!-- 02 POD -->
-<section class="scene s-pod" data-title="A orca" data-chap="A Verenna" data-steps="5">
+<section class="scene s-pod" data-title="A orca" data-chap="A Verenna" data-steps="6">
   <div class="head">
     <p class="kick rv">Símbolo</p>
     <h2 class="h1"><span class="ln"><span>Por que</span></span><span class="ln"><span class="c" style="--d:100">uma orca.</span></span></h2>
   </div>
   <p class="facts rv" style="--d:400">Um dos animais mais inteligentes e organizados do oceano. Vive em grupo, protege a família e caça com estratégia coordenada.</p>
   <svg class="lines" viewBox="0 0 1920 1080" aria-hidden="true" id="podLines"></svg>
-  <img class="orca rv" style="--d:300" src="img/orca-flat.webp" alt="Orca oficial da Verenna">
+  <div class="ow rv" style="--d:300"><div class="oz"><img class="orca" src="img/orca-flat.webp" alt="Orca oficial da Verenna"><svg class="gold" id="goldSvg" viewBox="0 0 1387 1114" aria-hidden="true"></svg></div></div>
+  <p class="phi" aria-hidden="true"><b>φ = 1,618</b><span>retângulo de ouro · espiral de Fibonacci</span></p>
   <div id="pills"></div>
 </section>
 
@@ -681,14 +888,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <!-- 07 PESQUISA -->
 <section class="scene s-res" data-title="Pesquisa de campo" data-chap="O problema" data-steps="4">
-  <div class="n53 glow rv num" data-count="53">53</div>
-  <p class="n53cap rv" style="--d:300">estabelecimentos do setor responderam à <span class="c">pesquisa de campo</span>.</p>
+  <div class="n53 glow rv num" id="resN">0</div>
+  <p class="n53cap rv" style="--d:300" id="resT">estabelecimentos do setor ouvidos na <span class="c">pesquisa de campo</span>.</p>
   <div class="cols" id="resCols">
-    <div class="col" data-at="1" style="--v:15;--c:#9E1510"><b class="num" data-count="15">15</b><i></i><span>não usam sistema, mas pretendem</span></div>
-    <div class="col" data-at="2" style="--v:10;--c:#FF8A86"><b class="num" data-count="10">10</b><i></i><span>não usam e não pretendem</span></div>
-    <div class="col" data-at="3" style="--v:28;--c:#FF3231"><b class="num" data-count="28">28</b><i></i><span>já usam um sistema</span></div>
+    <div class="col" data-at="1" style="--v:15;--c:#9E1510"><b class="num">15</b><i></i><span>não usam sistema, mas pretendem</span></div>
+    <div class="col" data-at="2" style="--v:10;--c:#FF8A86"><b class="num">10</b><i></i><span>não usam e não pretendem</span></div>
+    <div class="col" data-at="3" style="--v:28;--c:#FF3231"><b class="num">28</b><i></i><span>já usam um sistema</span></div>
   </div>
-  <div class="concl" data-at="4"><b class="glow-r"><span class="num" data-count="43">43</span> de 53</b><p>usam ou querem um sistema. Entre os que já usam, muitos reclamam de <b>limitações</b> e <b>custo alto</b>.</p></div>
+  <div class="concl" data-at="4"><b class="glow-r"><span class="num">43</span> de 53</b><p>usam ou querem um sistema. Entre os que já usam, muitos reclamam de <b>limitações</b> e <b>custo alto</b>.</p></div>
 </section>
 
 <!-- 08 OFICINA 3L -->
@@ -750,7 +957,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <span class="live rv" style="--d:700"><i></i>No ar · revisacarapp.com</span>
   <h2 class="word glow"><span class="ln"><span style="--d:300">RevisaCar</span></span></h2>
   <p class="fy rv" style="--d:700">For you</p>
-  <div class="stagewin"><div class="win"><div class="bar"><i></i><i></i><i></i><span>revisacarapp.com</span></div><div class="scr"><img src="img/v2-hoje.webp" alt="Tela Hoje do RevisaCar"></div></div></div>
+  <div class="stagewin"><div class="win"><div class="bar"><i></i><i></i><i></i><span>revisacarapp.com</span></div><div class="scr"><img src="img/hd-hoje.webp" alt="Tela Hoje do RevisaCar"></div></div></div>
   <div class="demoqr" data-at="1"><img src="img/qr-revisacar.png" alt="QR code para revisacarapp.com"><b>Teste agora</b><span>revisacarapp.com</span></div>
 </section>
 
@@ -764,24 +971,29 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </section>
 
 <!-- 11 ANATOMIA -->
-<section class="scene s-anat" data-title="Anatomia da tela Hoje" data-chap="RevisaCar" data-steps="4">
+<section class="scene s-anat" data-title="Tela Hoje" data-chap="RevisaCar" data-steps="6" data-auto="5000">
   <div class="grid-bp"></div>
-  <div class="head"><p class="kick rv">Planta da tela · Hoje</p><h2 class="h2 rv" style="--d:100;margin-top:16px">Abriu o sistema, <span class="c">viu o dia.</span></h2></div>
-  <div class="win rv" style="--d:250"><div class="bar"><i></i><i></i><i></i><span>revisacarapp.com</span></div><div class="scr"><img src="img/v2-hoje.webp" alt="Tela Hoje"><span class="demo">tela real · dados de demonstração</span></div></div>
-  <div id="boxes"></div>
-  <svg class="lead" viewBox="0 0 1920 1080" id="lead" aria-hidden="true"></svg>
-  <div id="calls"></div>
+  <div class="head"><p class="kick rv">Tela real · Hoje</p><h2 class="h2 rv" style="--d:100;margin-top:16px">Abriu o sistema, <span class="c">viu o dia.</span></h2></div>
+  <div class="win rv" style="--d:250"><div class="bar"><i></i><i></i><i></i><span>revisacarapp.com</span></div><div class="scr zscr"><div class="zcam" id="zCam"><img src="img/hd-hoje.webp" alt="Tela Hoje do RevisaCar, versão atual"><i class="zbox" id="zBox"></i></div><span class="demo">tela real · dados de demonstração</span></div></div>
+  <ol class="zlist" id="zList">
+    <li><b>Resumo do dia</b><p>Ordens abertas, orçamentos aguardando aprovação, carros prontos e o faturamento do mês contra a meta.</p></li>
+    <li><b>Na oficina agora</b><p>Cada carro com cliente, placa e status. Filtra por etapa com um clique.</p></li>
+    <li><b>Agenda de hoje</b><p>Os agendamentos do dia, a um clique da agenda completa.</p></li>
+    <li><b>Precisa de você</b><p>Estoque baixo, OS sem pagamento e orçamento aprovado parado.</p></li>
+    <li><b>Ações rápidas</b><p>Agendar um cliente ou abrir uma nova OS direto da tela.</p></li>
+  </ol>
 </section>
 
 <!-- 12 FLUXO DA OS -->
-<section class="scene s-os" data-title="Ordem de serviço" data-chap="RevisaCar" data-steps="4">
+<section class="scene s-os" data-title="Ordem de serviço" data-chap="RevisaCar" data-steps="5">
   <div class="head"><p class="kick rv">Ordem de serviço</p><h2 class="h2"><span class="ln"><span>Do portão à entrega,</span></span><span class="ln"><span class="c" style="--d:100">tudo registrado.</span></span></h2></div>
   <ol class="steps" id="osSteps">
-    <li><em>01</em><b>Abrir a OS</b><p>Prioridade, dados do carro, reclamação do cliente e o histórico das últimas OS.</p></li>
-    <li><em>02</em><b>Ficha de entrada</b><p>OS, cliente e veículo: quilometragem, combustível, chassi e o relato do cliente.</p></li>
-    <li><em>03</em><b>Fotos obrigatórias</b><p>Hodômetro, frente, traseira e laterais vão para o PDF. Foto pulada fica com motivo.</p></li>
-    <li><em>04</em><b>Inspeção</b><p>Cada item recebe OK, Atenção, Crítico ou N/A, com observação.</p></li>
-    <li><em>05</em><b>Quadro de atendimento</b><p>Fila, em execução, aguardando peça e pronto para entregar.</p></li>
+    <li><em>01</em><b>Entrada</b><p>Cliente e veículo, relato do cliente, fotos obrigatórias e a assinatura do técnico.</p></li>
+    <li><em>02</em><b>Diagnóstico</b><p>Inspeção sistema por sistema: cada item recebe OK, Atenção, Crítico ou N/A.</p></li>
+    <li><em>03</em><b>Orçamento</b><p>Peças e serviços com preço, custo e margem. Só o valor cobrado vai para o cliente.</p></li>
+    <li><em>04</em><b>Aprovação</b><p>O cliente aprova ou recusa pelo link, sem precisar de conta.</p></li>
+    <li><em>05</em><b>Execução</b><p>O serviço anda na bancada e o pagamento fica registrado na própria OS.</p></li>
+    <li><em>06</em><b>Fechamento</b><p>Resumo, pagamento, entrega do carro e o PDF final da OS.</p></li>
   </ol>
   <div class="deck" id="osDeck"></div>
 </section>
@@ -791,61 +1003,82 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="head"><p class="kick rv">Checklist geral de inspeção</p><h2 class="h2"><span class="ln"><span>O carro inteiro,</span></span><span class="ln"><span class="c" style="--d:100">sistema por sistema.</span></span></h2></div>
   <div class="sys rv" style="--d:300" id="sys"><span>Motor</span><span>Frenagem</span><span>Suspensão</span><span>Elétrico</span><span>Transmissão</span><span>Pneus e rodas</span><span>Carroceria</span><span>Interior</span><span>Personalizada</span></div>
   <div class="states rv" style="--d:500"><span style="background:var(--ok)">OK</span><span style="background:var(--warn)">Atenção</span><span style="background:var(--rc)">Crítico</span><span style="background:#6b6363">N/A</span></div>
-  <div class="win rv" style="--d:400"><div class="bar"><i></i><i></i><i></i><span>Inspeção veicular</span></div><div class="scr"><img src="img/v2-inspecao.webp" alt="Tela real de inspeção do motor"><span class="demo">tela real</span></div></div>
-  <p class="note rv" style="--d:600">Depois da inspeção, o encerramento mostra o resumo da OS, os técnicos, a assinatura e gera o relatório em PDF.</p>
+  <div class="win rv" style="--d:400"><div class="bar"><i></i><i></i><i></i><span>Inspeção veicular</span></div><div class="scr"><img src="img/os-fase2.webp" alt="Tela real do diagnóstico: inspeção da transmissão"><span class="demo">tela real</span></div></div>
+  <p class="note rv" style="--d:600">Item crítico precisa de uma observação, que vai direto para o orçamento do cliente.</p>
 </section>
 
 <!-- 14 MÓDULOS -->
-<section class="scene light s-mod" data-title="Módulos" data-chap="RevisaCar">
+<section class="scene light s-mod" data-title="Módulos" data-chap="RevisaCar" data-steps="9">
   <div class="head"><p class="kick rv">Plataforma centralizada</p><h2 class="h2"><span class="ln"><span>Tudo num</span></span><span class="ln"><span class="c" style="--d:100">lugar só.</span></span></h2></div>
   <div class="list rv" style="--d:300" id="modList">
-    <button data-i="v2-hoje" data-t="O dia da oficina: carros no pátio, orçamentos pendentes, agenda e pendências."><small>01</small>Hoje</button>
-    <button data-i="v2-ordens" data-t="Todas as OS com status, mecânico, entrada e valor. Busca por placa."><small>02</small>Ordens de serviço</button>
-    <button data-i="v2-atendimento" data-t="Quem está com cada carro e há quanto tempo."><small>03</small>Atendimento</button>
-    <button data-i="v2-agenda" data-t="Agenda por dia, semana ou mês."><small>04</small>Agenda</button>
-    <button data-i="v2-clientes" data-t="Contato, veículo, última visita e gasto total de cada cliente."><small>05</small>Clientes</button>
-    <button data-i="v2-veiculos" data-t="Placa, quilometragem, dono, situação e última OS."><small>06</small>Veículos</button>
-    <button data-i="v2-estoque" data-t="Peças, quantidade, preço e alerta de estoque baixo. Também monta kits."><small>07</small>Estoque</button>
-    <button data-i="v2-catalogo" data-t="Serviços com categoria, duração e preço."><small>08</small>Catálogo</button>
-    <button data-i="v2-relatorios" data-t="Faturamento, OS e ticket médio por período."><small>09</small>Relatórios</button>
-    <button data-i="v2-financeiro" data-t="Faturamento, despesas, lucro, contas a receber e caixa de reserva."><small>10</small>Financeiro</button>
+    <button data-i="hd-hoje" data-t="O dia da oficina: carros no pátio, orçamentos pendentes, agenda e pendências."><small>01</small>Hoje</button>
+    <button data-i="hd-ord" data-t="Todas as OS com status, mecânico, entrada e valor. Busca por placa."><small>02</small>Ordens de serviço</button>
+    <button data-i="v4-atendimento" data-t="Quem está com cada carro e há quanto tempo."><small>03</small>Atendimento</button>
+    <button data-i="v4-agenda" data-t="Agenda por dia, semana ou mês."><small>04</small>Agenda</button>
+    <button data-i="v4-clientes" data-t="Contato, veículo, última visita e gasto total de cada cliente."><small>05</small>Clientes</button>
+    <button data-i="v4-veiculos" data-t="Placa, quilometragem, dono, situação e última OS."><small>06</small>Veículos</button>
+    <button data-i="v4-estoque" data-t="Peças, quantidade, preço e alerta de estoque baixo. Também monta kits."><small>07</small>Estoque</button>
+    <button data-i="v4-catalogo" data-t="Serviços com categoria, duração e preço."><small>08</small>Catálogo</button>
+    <button data-i="v4-relatorios" data-t="Faturamento, OS e ticket médio por período."><small>09</small>Relatórios</button>
+    <button data-i="v4-financeiro" data-t="Faturamento, despesas, lucro, contas a receber e caixa de reserva."><small>10</small>Financeiro</button>
   </div>
   <div class="win rv" style="--d:400"><div class="bar"><i></i><i></i><i></i><span>revisacarapp.com</span></div><div class="scr" id="modScr"><span class="demo">tela real · dados de demonstração</span></div></div>
   <p class="desc rv" style="--d:600" id="modTxt"></p>
 </section>
 
 <!-- 15 APP DO CLIENTE -->
-<section class="scene red s-cli" data-title="App do cliente" data-chap="RevisaCar">
+<section class="scene red s-cli" data-title="App do cliente" data-chap="App do cliente">
   <div class="glowbg"></div>
-  <div class="head"><p class="kick rv">App do cliente · PWA</p><h2 class="h2"><span class="ln"><span>E o dono do carro</span></span><span class="ln"><span style="--d:100;color:var(--ink)">acompanha tudo.</span></span></h2><p class="lede rv" style="--d:300;color:#fff">Abre no navegador e instala no celular, sem loja de aplicativos.</p></div>
+  <div class="head"><p class="kick rv">App do cliente · PWA</p><h2 class="h2"><span class="ln"><span>E o dono do carro</span></span><span class="ln"><span style="--d:100;color:var(--ink)">acompanha tudo.</span></span></h2><p class="lede rv" style="--d:300;color:#fff">Um app para quem leva o carro à oficina. Abre no navegador e instala no celular, sem loja de aplicativos.</p></div>
   <div class="feats rv" style="--d:450">
-    <div><b>Orçamentos</b><span>vê item por item e aprova ou recusa</span></div>
-    <div><b>Agendamento</b><span>serviço, dia e horário em 4 passos</span></div>
-    <div><b>Saúde do carro</b><span>o que está crítico, em atenção ou ok</span></div>
-    <div><b>Link do orçamento</b><span>aprova sem instalar o app</span></div>
+    <div><b>Para quem</b><span>o dono do carro atendido pela oficina</span></div>
+    <div><b>O problema</b><span>hoje ele recebe tudo solto, por mensagem e telefone</span></div>
+    <div><b>O que resolve</b><span>reúne o carro, os serviços e os orçamentos num lugar</span></div>
+    <div><b>Junto da oficina</b><span>mostra ao cliente o que a oficina registra no sistema</span></div>
   </div>
   <div class="stagep">
-    <div class="phone a rv" style="--d:350"><div class="s"><img src="img/fc06.webp" alt="Meu veículo e saúde do carro"></div></div>
-    <div class="phone b rv" style="--d:200"><div class="s"><img id="cliImg" src="img/fc01.webp" alt="Tela inicial do app do cliente"></div></div>
-    <div class="phone c rv" style="--d:450"><div class="s"><img src="img/fc04.webp" alt="Orçamento"></div></div>
+    <div class="phone a rv" style="--d:350"><div class="s"><img src="img/c-saude.webp" alt="Saúde do carro"></div></div>
+    <div class="phone b rv" style="--d:200"><div class="s"><img id="cliImg" src="img/c-inicio.webp" alt="Tela inicial do app do cliente"></div></div>
+    <div class="phone c rv" style="--d:450"><div class="s"><img src="img/c-orcamentos.webp" alt="Orçamentos"></div></div>
   </div>
   <div class="tabs rv" style="--d:600" id="cliTabs">
     <span class="tl">Telas</span>
-    <button class="act" data-i="fc01">Início</button><button data-i="fc04">Orçamento</button><button data-i="fc03">Serviços</button><button data-i="fc05">Agendar</button><button data-i="fc06">Veículo</button><button data-i="fc08">Avisos</button><button data-i="fc09">Pelo link</button>
+    <button class="act" data-i="c-inicio">Início</button><button data-i="c-orcamentos">Orçamentos</button><button data-i="c-ag1">Agendar</button><button data-i="c-saude">Saúde</button><button data-i="c-historico">Serviços</button><button data-i="c-notificacoes">Avisos</button><button data-i="c-acompanhar">Acompanhar · em breve</button><button data-i="c-chat">Chat · em breve</button>
   </div>
+</section>
+<section class="scene s-cint" data-title="Integração com a oficina" data-chap="App do cliente" data-steps="3" data-auto="4500">
+  <div class="grid-bp"></div>
+  <div class="nh"><p class="kick rv">Integração</p><h2 class="h2"><span class="ln"><span>Dois apps,</span></span><span class="ln"><span class="c" style="--d:100">um banco só.</span></span></h2></div>
+  <div class="net rv" style="--d:300">
+    <div class="nd" style="left:0"><small>Celular</small><b>App do cliente</b><span>PWA em React</span></div>
+    <div class="wire" style="left:288px;width:55px"><i></i><i></i></div>
+    <div class="nd" style="left:343px"><small>Servidor</small><b>API do cliente</b><span>Django REST, login próprio</span></div>
+    <div class="wire" style="left:631px;width:55px"><i></i><i></i></div>
+    <div class="nd db" style="left:686px;width:308px"><small>Dados</small><b>PostgreSQL</b><span>no Supabase, compartilhado pelos dois</span></div>
+    <div class="wire" style="left:994px;width:55px"><i></i><i></i></div>
+    <div class="nd" style="left:1049px"><small>Servidor</small><b>API da oficina</b><span>Django REST</span></div>
+    <div class="wire" style="left:1337px;width:55px"><i></i><i></i></div>
+    <div class="nd" style="left:1392px"><small>Navegador</small><b>Sistema da oficina</b><span>revisacarapp.com</span></div>
+  </div>
+  <div class="fl3" id="inF">
+    <div><em>1 · Convite</em><b>Cliente da oficina</b><p>A oficina gera um convite; o cliente usa no app e entra na carteira de clientes dela.</p></div>
+    <div><em>2 · Agendamento</em><b>Pedido na agenda</b><p>O pedido feito no app vai para a mesma tabela que a agenda da oficina lê.</p></div>
+    <div><em>3 · Orçamento</em><b>Resposta registrada</b><p>A oficina envia o link do orçamento; a resposta do cliente aparece nos alertas do sistema.</p></div>
+  </div>
+  <p class="foot rv" style="--d:600">Cada lado tem a <b>sua própria API</b> e só acessa o que é seu, com regras de acesso no próprio banco.</p>
 </section>
 
 <!-- 16 ANTES × DEPOIS -->
 <section class="scene s-cmp" data-title="Antes e depois" data-chap="RevisaCar">
   <div class="cmp" id="cmp">
     <div class="side bef">
-      <div class="duo"><img src="img/of-celta-capo.webp" alt=""><div class="halftone"></div></div>
+      <div class="duo"><img src="img/of-classic.webp" alt="Chevrolet Classic na Oficina 3L"><div class="halftone"></div></div>
       <div class="tx"><p class="kick">Antes</p><h2 class="h2">Papel e mensagem solta.</h2><ul><li>Planilhas separadas</li><li>Orçamento no WhatsApp</li><li>Histórico espalhado</li></ul></div>
       <div class="strip paper" style="left:120px;top:700px;--r:-3deg">Excel.</div>
     </div>
     <div class="side aft">
       <div class="tx"><p class="kick" style="flex-direction:row-reverse">Com o RevisaCar</p><h2 class="h2">A oficina inteira num lugar.</h2><ul><li>OS com checklist e fotos</li><li>Orçamento registrado</li><li>Histórico por veículo</li></ul></div>
-      <div class="win"><div class="bar"><i></i><i></i><i></i><span>revisacarapp.com</span></div><div class="scr"><img src="img/v2-hoje.webp" alt="Tela Hoje"></div></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>revisacarapp.com</span></div><div class="scr"><img src="img/hd-hoje.webp" alt="Tela Hoje do RevisaCar"></div></div>
     </div>
     <div class="handle"><span>⇆</span></div>
   </div>
@@ -855,15 +1088,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="scene light s-diff" data-title="Diferenciais" data-chap="RevisaCar">
   <div class="head"><p class="kick rv">Diferenciais</p><h2 class="h2"><span class="ln"><span>Por que as oficinas <span class="c">ficariam.</span></span></span></h2></div>
   <table class="rv" style="--d:300">
-    <thead><tr><th></th><th>Papel e planilha</th><th>Sistemas que as oficinas abandonaram</th><th class="rc">RevisaCar</th></tr></thead>
+    <thead><tr><th></th><th>Papel e planilha</th><th>Sistemas que as oficinas largaram</th><th class="rc">RevisaCar</th></tr></thead>
     <tbody>
-      <tr><td>Custo</td><td>sem custo de sistema, mas gera retrabalho</td><td class="x">implantação e manutenção caras</td><td class="rc">proposta acessível, feita para pequena e média oficina</td></tr>
-      <tr><td>Uso no dia a dia</td><td class="x">informação se perde</td><td class="x">pouca simplicidade e interatividade</td><td class="rc">interface simples, com testes de usabilidade</td></tr>
-      <tr><td>Funções</td><td class="x">uma planilha para cada coisa</td><td class="x">faltam funções essenciais pelo valor</td><td class="rc">OS, checklist com fotos, estoque, financeiro e agenda num lugar</td></tr>
-      <tr><td>Dono do carro</td><td class="x">recebe tudo por mensagem</td><td>—</td><td class="rc">app próprio para acompanhar e aprovar orçamento</td></tr>
+      <tr><td>Custo</td><td class="x">não paga sistema, mas perde tempo</td><td class="x">caro para implantar e manter</td><td class="rc">pensado para oficina pequena e média</td></tr>
+      <tr><td>No dia a dia</td><td class="x">a informação se perde</td><td class="x">complicado de usar</td><td class="rc">simples, com testes de usabilidade</td></tr>
+      <tr><td>Funções</td><td class="x">uma planilha para cada coisa</td><td class="x">falta o essencial</td><td class="rc">OS, checklist, estoque, financeiro e agenda juntos</td></tr>
+      <tr><td>Dono do carro</td><td class="x">recebe tudo por mensagem</td><td>—</td><td class="rc">app próprio para acompanhar e aprovar</td></tr>
     </tbody>
   </table>
-  <p class="src rv" style="--d:600">Fonte: pesquisa de público-alvo da equipe (visitas, SENAI e formulário) e experiência do cliente com um sistema pago.</p>
+  <p class="src rv" style="--d:600">Fonte: conversas com oficinas, SENAI e formulário online, e a experiência do cliente com um sistema pago.</p>
 </section>
 
 <!-- NOVO · DEPOIMENTO (rascunho: aparece quando a classe draft for removida) -->
@@ -878,18 +1111,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="scene s-arch" data-title="Arquitetura" data-chap="Construção">
   <div class="grid-bp"></div>
   <div class="head"><p class="kick rv">Planta técnica</p><h2 class="h2"><span class="ln"><span>Três camadas,</span></span><span class="ln"><span class="c" style="--d:100">cada uma no seu papel.</span></span></h2></div>
-  <p class="detail rv" style="--d:400" id="archTxt"><b>React</b> monta a tela com componentes; <b>Vite</b> faz o build; <b>TypeScript</b> pega erro antes de rodar. Clique em cada camada.</p>
   <div class="flow rv" style="--d:300">
-    <button class="node act" data-k="0" style="left:0"><small>Interface</small><b>React</b><span>Vite · TypeScript<br>painel e app do cliente</span></button>
-    <div class="wire" style="left:330px;width:120px"><i></i><i></i></div>
-    <button class="node" data-k="1" style="left:450px"><small>API</small><b>Django REST</b><span>Python · rotas, regras<br>e autenticação</span></button>
-    <div class="wire" style="left:780px;width:120px"><i></i><i></i></div>
-    <button class="node" data-k="2" style="left:900px"><small>Dados</small><b>PostgreSQL</b><span>no Supabase · fotos<br>e relacionamentos</span></button>
-    <div class="wire" style="left:1230px;width:120px"><i></i><i></i></div>
-    <button class="node" data-k="3" style="left:1350px"><small>Publicação</small><b>Render</b><span>a partir do GitHub<br>revisacarapp.com</span></button>
+    <button class="node act" data-k="0" style="left:0"><small>1 · Tela</small><b>React</b><span>painel da oficina e app do cliente</span></button>
+    <div class="wire" style="left:372px;width:66px"><i></i><i></i></div>
+    <button class="node" data-k="1" style="left:438px"><small>2 · API</small><b>Django REST</b><span>regras da oficina e permissões</span></button>
+    <div class="wire" style="left:810px;width:66px"><i></i><i></i></div>
+    <button class="node" data-k="2" style="left:876px"><small>3 · Dados</small><b>PostgreSQL</b><span>clientes, carros, OS e histórico</span></button>
+    <div class="wire" style="left:1248px;width:66px"><i></i><i></i></div>
+    <button class="node" data-k="3" style="left:1314px"><small>No ar</small><b>Render</b><span>publica cada atualização do GitHub</span></button>
   </div>
-  <div class="rbac rv" style="--d:600"><span class="lab">Controle de acesso por papel (RBAC)</span><span>usuário</span><i>→</i><span>papéis</span><i>→</i><span>permissões</span><i>→</i><span>funcionalidade</span></div>
-  <div class="deploy rv" style="--d:800"><span>login separado: <b>dono</b> e <b>funcionário</b></span><hr><span><b>LGPD</b>: só dado essencial</span><hr><span>PDF com <b>escapeHtml()</b></span></div>
+  <p class="detail rv" style="--d:400" id="archTxt"></p>
+  <div class="sec rv" style="--d:600"><span class="lab">Segurança</span>
+    <div><b>Acesso por papel</b><span>cada usuário só vê o que pode (RBAC)</span></div>
+    <div><b>Dois logins</b><span>dono e funcionário, separados</span></div>
+    <div><b>LGPD</b><span>guarda só o dado essencial</span></div>
+    <div><b>PDF protegido</b><span>conteúdo tratado com escapeHtml()</span></div>
+  </div>
 </section>
 
 <!-- NOVO · VIABILIDADE -->
@@ -902,17 +1139,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="col" data-at="3"><span class="stamp">VIÁVEL</span><small>Operacional</small><b>Rotina da oficina</b><ul><li>Simples de aprender e usar</li><li>Segue os processos reais da oficina</li><li>Dados centralizados e menos erro manual</li></ul></div>
   </div>
 </section>
+<section class="scene light s-doc" data-title="Documentação" data-chap="Construção">
+  <div class="nh"><p class="kick rv">Documentação oficial</p><h2 class="h2"><span class="ln"><span>Tudo o que fizemos,</span></span><span class="ln"><span class="c" style="--d:100">por escrito.</span></span></h2><p class="lede rv" style="--d:300">Do problema da oficina até os testes: cada decisão e o porquê dela.</p></div>
+  <div class="chap6 rv" style="--d:450">
+    <div><em>01</em><b>Contexto e pesquisa</b><p>O cliente, o problema, o público-alvo e a pesquisa com 53 estabelecimentos.</p></div>
+    <div><em>02</em><b>Identidade</b><p>Nome, logos, cores e tipografia da Verenna e do RevisaCar.</p></div>
+    <div><em>03</em><b>Método e gestão</b><p>Por que Scrum, a divisão da equipe e as ferramentas: ClickUp, WhatsApp e GitHub.</p></div>
+    <div><em>04</em><b>Requisitos e regras</b><p>Requisitos funcionais e não funcionais e as regras de negócio da oficina.</p></div>
+    <div><em>05</em><b>Modelagem</b><p>Caso de uso, diagrama do banco (DER) e a arquitetura do sistema.</p></div>
+    <div><em>06</em><b>Desenvolvimento e testes</b><p>Os módulos, a segurança, a hospedagem e o plano de testes.</p></div>
+  </div>
+  <div class="qrc rv" style="--d:300"><img src="img/qr-doc.png" alt="QR code para a documentação oficial do RevisaCar"><b>Aponte a câmera e leia a documentação completa</b><span>PDF no Google Drive</span></div>
+  <p class="apx rv" style="--d:600"><b>Apêndices:</b> histórias de usuário, casos de uso, regras de negócio, plano de testes e as telas do sistema.</p>
+</section>
 
 <!-- 18 QUALIDADE -->
-<section class="scene s-qa" data-title="Testes e método" data-chap="Construção">
-  <div class="big glow rv num">28/28</div>
-  <p class="cap1 rv" style="--d:300">casos executados, <span class="c">todos aprovados.</span><br><span style="font-size:30px;font-weight:500;color:var(--soft)">68% do plano · faltam compatibilidade, carga, acessibilidade e instalação</span></p>
+<section class="scene s-qa" data-title="Testes" data-chap="Construção">
+  <div class="big glow rv num" data-count="1183">1.183</div>
+  <p class="cap1 rv" style="--d:300">testes automatizados, <span class="c">todos passando.</span><br><span style="font-size:28px;font-weight:500;color:var(--soft)">34 arquivos de teste do backend (pytest), rodados em 30/11/2026 na versão publicada.</span></p>
   <div class="facts rv" style="--d:500">
-    <div><b class="num">41</b><span>casos planejados, em 16 tipos de teste</span></div>
-    <div><b class="num">0</b><span>reprovações · teste de fumaça a cada publicação, sem falha bloqueante</span></div>
-    <div><b class="num">3 → 2</b><span>bugs de layout em telas secundárias; dois já corrigidos, nenhum nos fluxos críticos</span></div>
+    <p class="ph">Plano de testes · <b>600 casos</b></p>
+    <div><b class="num" style="color:var(--coral)">478</b><span>casos realizados</span></div>
+    <div><b class="num">36</b><span>casos com execução parcial</span></div>
+    <div><b class="num">86</b><span>casos ainda não executados</span></div>
   </div>
-  <div class="scrum rv" style="--d:700"><div><em>Scrum 1</em><b>Levantamento de requisitos</b></div><div><em>2</em><b>Organização das tarefas</b></div><div><em>3</em><b>Desenvolvimento</b></div><div><em>4</em><b>Testes e melhorias</b></div><div><em>5</em><b>Entrega</b></div></div>
+  <div class="tbar rv" style="--d:700" aria-label="478 realizados, 36 parciais, 86 não executados, total 600">
+    <div class="seg"><i class="ka" style="--w:478"></i><i class="kb" style="--w:36"></i><i class="kc" style="--w:86"></i></div>
+    <div class="lg"><span class="ka"><b>478</b> realizados</span><span class="kb"><b>36</b> parciais</span><span class="kc"><b>86</b> não executados</span><span class="t">= <b>600</b> casos</span></div>
+  </div>
 </section>
 
 <!-- 19 CRONOGRAMA -->
@@ -931,6 +1185,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="t"><b>ClickUp</b><span class="fig">11<small>áreas</small></span><p>Pedido da orientadora. Tarefas, prazos, responsáveis e quadro Kanban, divididos por área:</p><div class="chips"><span>histórias de usuário</span><span>UX/UI</span><span>infra e deploy</span><span>banco de dados</span><span>arquitetura</span><span>front mecânico e cliente</span><span>backend</span><span>documentação</span><span>testes</span><span>negócio e validação</span><span>planejamento</span></div></div>
     <div class="t"><b>GitHub</b><span class="fig" style="font-size:84px;letter-spacing:-.04em">→ Render<small>deploy automático</small></span><p>Código em equipe, controle de versões e backup. Cada atualização publica sozinha no Render.</p></div>
   </div>
+</section>
+<section class="scene s-scrum" data-title="Scrum na prática" data-chap="Construção" data-steps="6">
+  <div class="grid-bp"></div>
+  <div class="nh"><p class="kick rv">Scrum na prática</p><h2 class="h2"><span class="ln"><span>Como o RevisaCar</span></span><span class="ln"><span class="c" style="--d:100">foi construído.</span></span></h2><p class="lede rv" style="--d:300">Trabalho dividido em etapas menores e claras, com o progresso acompanhado do começo ao fim.</p></div>
+  <div class="tl6">
+    <div data-at="1"><em>01</em><b>Levantamento com o cliente</b><p>Conversas com a Oficina 3L para entender a gestão e onde ela travava.</p></div>
+    <div data-at="2"><em>02</em><b>Backlog documentado</b><p>As necessidades viraram histórias de usuário e requisitos.</p></div>
+    <div data-at="3"><em>03</em><b>Tarefas no ClickUp</b><p>11 áreas; cada tarefa com responsável, prazo e prioridade.</p></div>
+    <div data-at="4"><em>04</em><b>Divisão por habilidade</b><p>Produto, desenvolvimento, banco, design e testes: cada dupla na sua frente.</p></div>
+    <div data-at="5"><em>05</em><b>Acompanhamento</b><p>Quadro Kanban no ClickUp e código no GitHub: o que estava pronto e o que faltava.</p></div>
+    <div data-at="6"><em>06</em><b>Validação com o cliente</b><p>Grupo no WhatsApp com o cliente para aprovar cada etapa.</p></div>
+  </div>
+  <div class="gain rv" style="--d:500"><span class="lab">O que o Scrum trouxe</span><span>Tarefas menores e claras</span><span>Responsabilidades definidas</span><span>Progresso sempre visível</span><span>Ajustes durante o caminho</span></div>
 </section>
 
 <!-- 20 EQUIPE -->
@@ -967,12 +1234,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="scene s-end" data-title="Conclusão" data-chap="Fechamento" data-steps="4">
   <div class="head"><p class="kick rv">Conclusão</p><h2 class="h2 rv" style="--d:100;margin-top:16px">O que <span class="c">entregamos.</span></h2></div>
   <div class="wins">
-    <div data-at="1"><i>✓</i><div><b>Um problema real</b><p>observado na oficina e confirmado com 53 estabelecimentos.</p></div></div>
-    <div data-at="2"><i>✓</i><div><b>Uma solução prática</b><p>OS, checklist, estoque, financeiro e clientes, mais o app do dono do carro.</p></div></div>
-    <div data-at="3"><i>✓</i><div><b>Tecnologia aplicada à gestão</b><p>React, Django REST e PostgreSQL, com RBAC e cuidado com a LGPD.</p></div></div>
-    <div data-at="4"><i>✓</i><div><b>Base para crescer</b><p>no ar em domínio próprio, pronto para outras oficinas.</p></div></div>
+    <div data-at="1"><i>✓</i><div><b>Um problema real</b><p>visto na oficina e confirmado por 53 estabelecimentos.</p></div></div>
+    <div data-at="2"><i>✓</i><div><b>Uma solução completa</b><p>OS, checklist, estoque, financeiro e clientes, e um app para o dono do carro.</p></div></div>
+    <div data-at="3"><i>✓</i><div><b>Tecnologia com cuidado</b><p>React, Django REST e PostgreSQL, com acesso por papel e LGPD.</p></div></div>
+    <div data-at="4"><i>✓</i><div><b>Pronto para crescer</b><p>no ar em revisacarapp.com e em uso na Oficina 3L.</p></div></div>
   </div>
-  <div class="next rv" style="--d:400"><span class="tag" style="color:#fff">Próximos passos</span><ul><li>Acompanhar o uso diário na Oficina 3L</li><li>Levar o RevisaCar a outras oficinas</li><li>Executar os 13 casos de teste pendentes</li></ul></div>
+  <div class="next rv" style="--d:400"><span class="tag" style="color:#fff">Próximos passos</span><ul><li>Buscar novas parcerias estratégicas</li><li>Ampliar o alcance das ações de marketing</li><li>Melhorar e expandir as funcionalidades da plataforma</li><li>Levar o RevisaCar a mais oficinas</li></ul></div>
 </section>
 
 <!-- 23 FIM -->
@@ -1092,6 +1359,7 @@ function show(i,st){
   s.classList.add('on');liquid(s.classList.contains('liq'));hud();
   const h=hooks[key(s)];h&&h.enter&&h.enter();applySteps();
   s.querySelectorAll('[data-count]').forEach(el=>{if(!el.closest('[data-at]'))countUp(el)});
+  autoArm();
 }
 function go(i,st=0,dir){
   if(i<0||i>=N||busy||(i===cur&&st===step))return;
@@ -1102,8 +1370,10 @@ function go(i,st=0,dir){
   else show(i,st);
 }
 const steps=i=>+(scenes[i].dataset.steps||0);
-function next(){if(index.classList.contains('open'))return;if(step<steps(cur)){step++;applySteps()}else go(cur+1,0,1)}
-function prev(){if(index.classList.contains('open'))return;if(step>0){step--;applySteps()}else if(cur>0)go(cur-1,steps(cur-1),-1)}
+let autoT=null;
+function autoArm(){clearTimeout(autoT);const s=scenes[cur];const ms=+s.dataset.auto;if(!ms||reduce)return;if(step<steps(cur))autoT=setTimeout(()=>{if(step<steps(cur)){step++;applySteps();autoArm()}},step===0?1500:ms)}
+function next(){if(index.classList.contains('open'))return;if(step<steps(cur)){step++;applySteps();autoArm()}else go(cur+1,0,1)}
+function prev(){if(index.classList.contains('open'))return;if(step>0){step--;applySteps();autoArm()}else if(cur>0)go(cur-1,steps(cur-1),-1)}
 document.getElementById('bNext').onclick=next;document.getElementById('bPrev').onclick=prev;
 addEventListener('keydown',e=>{const k=e.key;
   if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){if(k==='Enter'&&e.target.tagName==='BUTTON')return;e.preventDefault();next()}
@@ -1131,6 +1401,20 @@ P.forEach(([a,b,[x,y],side],i)=>{const d=document.createElement('div');d.classNa
   const tx=side==='L'?x-20:x+340,ty=y+40;const cx=(C[0]+tx)/2+(i%2?-120:120),cy=(C[1]+ty)/2+(i%2?90:-90);
   const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',`M${C[0]},${C[1]} Q${cx},${cy} ${tx},${ty}`);p.setAttribute('pathLength','1');p.dataset.k=i+1;pl.appendChild(p)});
 hooks['s-pod']={step(k){pl.querySelectorAll('path').forEach(p=>p.classList.toggle('in',+p.dataset.k<=k))}};
+/* proporção áurea: retângulo de ouro + espiral, nas coordenadas da imagem da orca (1387×1114) */
+(function(){const g=document.getElementById('goldSvg'),PHI=(1+Math.sqrt(5))/2,NS='http://www.w3.org/2000/svg';
+  let x=222,y=222,w=1165,h=w/PHI;const sq=[],arc=[];
+  for(let i=0;i<9;i++){const d=i%4;let s;
+    if(d===0){s=h;sq.push([x,y,s]);arc.push([x,y+s,x+s,y,s]);x+=s;w-=s}
+    else if(d===1){s=w;sq.push([x,y,s]);arc.push([x,y,x+s,y+s,s]);y+=s;h-=s}
+    else if(d===2){s=h;sq.push([x+w-s,y,s]);arc.push([x+w,y,x+w-s,y+s,s]);w-=s}
+    else{s=w;sq.push([x,y+h-s,s]);arc.push([x+s,y+h,x,y+h-s,s]);h-=s}}
+  const add=(d,c,delay)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('pathLength','1');p.setAttribute('class',c);p.style.transitionDelay=delay+'s';g.appendChild(p)};
+  const R=`M222,222h1165v${(1165/PHI).toFixed(1)}h-1165z`,SP=arc.map(([x0,y0,x1,y1,r],i)=>(i?'':`M${x0},${y0}`)+`A${r},${r} 0 0 1 ${x1},${y1}`).join('');
+  sq.forEach(([a,b,s],i)=>add(`M${a},${b}h${s}v${s}h${-s}z`,'gh',.7+i*.12));
+  add(R,'r',.5);sq.forEach(([a,b,s],i)=>add(`M${a},${b}h${s}v${s}h${-s}z`,'g',.7+i*.12));
+  add(SP,'sph',1.4);add(SP,'sp',1.4)})();
+
 
 /* ── 03 cores ── */
 const tri=[...document.querySelectorAll('#tri .p')];
@@ -1145,37 +1429,39 @@ document.querySelectorAll('.strip,.card').forEach(torn);
 /* ── 07 pesquisa ── */
 const rc=document.getElementById('resCols');
 rc.querySelectorAll('.col').forEach(c=>c.onclick=()=>{rc.querySelectorAll('.col').forEach(x=>x.style.opacity=x===c?1:.35)});
-hooks['s-res']={leave(){rc.querySelectorAll('.col').forEach(x=>x.style.opacity='')}};
+const resN=document.getElementById('resN'),resT=document.getElementById('resT');let resV=0,resA=null;
+const RES_T=['estabelecimentos do setor ouvidos na <span class="c">pesquisa de campo</span>.','não usam sistema, mas <span class="c">pretendem usar</span>.','+ 10 que não usam e <span class="c">não pretendem</span>.','+ 28 que <span class="c">já usam</span>: 53 estabelecimentos ouvidos.','estabelecimentos ouvidos na <span class="c">pesquisa de campo</span>.'];
+const RES_V=[0,15,25,53,53];
+function resTo(v){cancelAnimationFrame(resA);const a=resV,t0=performance.now(),d=reduce?1:1300;(function f(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);resV=Math.round(a+(v-a)*e);resN.textContent=resV;if(p<1)resA=requestAnimationFrame(f)})(t0)}
+hooks['s-res']={enter(){resV=0;resN.textContent='0'},step(k){resTo(RES_V[k]);resT.innerHTML=RES_T[k]},leave(){rc.querySelectorAll('.col').forEach(x=>x.style.opacity='');cancelAnimationFrame(resA)}};
 
 /* ── 09 galeria ── */
 const wImgs=[...document.querySelectorAll('#workBg img')],wFilm=[...document.querySelectorAll('#workFilm button')];let wI=0,wT;
 function wShow(i){wI=i;wImgs.forEach((im,j)=>im.classList.toggle('show',j===i));wFilm.forEach((b,j)=>b.classList.toggle('sel',j===i));document.getElementById('workCap').textContent=wImgs[i].dataset.c}
-wFilm.forEach((b,i)=>b.onclick=()=>{clearInterval(wT);wShow(i)});
-hooks['s-work']={enter(){wShow(0)},leave(){}};
+function wRun(){clearInterval(wT);if(!reduce)wT=setInterval(()=>wShow((wI+1)%wImgs.length),4500)}
+wFilm.forEach((b,i)=>b.onclick=()=>{wShow(i);wRun()});
+hooks['s-work']={enter(){wShow(0);wRun()},leave(){clearInterval(wT)}};
 
 /* ── 10 revelação ── */
 hooks['s-rev']={};
 
-/* ── 11 anatomia ── */
-const W={x:120,y:320,w:1000,h:625};// área da imagem (abaixo da barra de 40px)
-const REG=[[.206,.182,.77,.16,'Resumo do dia','OS abertas, aguardando aprovação, prontos e faturamento contra a meta.'],
-           [.206,.356,.504,.378,'Na oficina agora','Cada carro com cliente, placa Mercosul e status.'],
-           [.716,.356,.258,.146,'Agenda de hoje','Os agendamentos do dia, a um clique da agenda.'],
-           [.716,.509,.258,.276,'Precisa de você','Estoque baixo, OS sem pagamento, orçamento parado.']];
-const boxes=document.getElementById('boxes'),lead=document.getElementById('lead'),calls=document.getElementById('calls');
-REG.forEach(([x,y,w,h,t,d],i)=>{
-  const bx={l:W.x+x*W.w,t:W.y+y*W.h,w:w*W.w,h:h*W.h};
-  const b=document.createElement('div');b.className='box';b.style.cssText=`left:${bx.l}px;top:${bx.t}px;width:${bx.w}px;height:${bx.h}px`;boxes.appendChild(b);
-  const cy=290+i*160;const c=document.createElement('div');c.className='call';c.style.top=cy+'px';c.innerHTML=`<b><em>0${i+1}</em>${t}</b><p>${d}</p>`;calls.appendChild(c);
-  const sx=bx.l+bx.w,sy=bx.t+bx.h/2,ex=1310,ey=cy+24;
-  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=`<path pathLength="1" d="M${sx},${sy} L${sx+(ex-sx)*.45},${sy} L${ex-30},${ey} L${ex},${ey}"/><circle cx="${sx}" cy="${sy}" r="8"/><circle cx="${ex}" cy="${ey}" r="8"/>`;lead.appendChild(g);
-});
-hooks['s-anat']={step(k){[...boxes.children].forEach((b,i)=>b.classList.toggle('in',i+1===k));[...lead.children].forEach((g,i)=>g.classList.toggle('in',i+1<=k));[...calls.children].forEach((c,i)=>c.classList.toggle('in',k===0||i+1<=k))}};
+/* ── 14 tela Hoje: zoom sequencial, um campo por vez ── */
+const ZR=[[.212,.192,.763,.151],[.212,.369,.495,.583],[.725,.369,.25,.136],[.725,.525,.25,.267],[.811,.105,.164,.047]];
+const zCam=document.getElementById('zCam'),zBox=document.getElementById('zBox'),zLis=[...document.querySelectorAll('#zList li')],zSc=document.querySelector('.s-anat');
+function zTo(k){const W=1000,Hf=625,Hi=W/1.6266,r=ZR[k-1];
+  zLis.forEach((l,i)=>l.classList.toggle('act',i===k-1));document.getElementById('zList').classList.toggle('all',k===6);
+  if(!r){zCam.style.transform='';zBox.classList.remove('in');zSc.classList.remove('zoom');return}
+  const x=r[0]*W,y=r[1]*Hi,w=r[2]*W,h=r[3]*Hi;const sc=Math.max(1,Math.min(2.6,.86*W/w,.78*Hf/h));
+  let tx=W/2-sc*(x+w/2),ty=Hf/2-sc*(y+h/2);tx=Math.min(0,Math.max(W-sc*W,tx));ty=Math.min(0,Math.max(Hf-sc*Hi,ty));
+  zCam.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;
+  Object.assign(zBox.style,{left:(x-5)+'px',top:(y-5)+'px',width:(w+10)+'px',height:(h+10)+'px',boxShadow:`0 0 0 ${3/sc}px #FF3231,0 0 0 4000px rgba(13,13,13,.38)`});zBox.classList.add('in');zSc.classList.add('zoom')}
+zLis.forEach((l,i)=>l.onclick=()=>{step=i+1;applySteps();autoArm()});
+hooks['s-anat']={step:zTo};
 
 /* ── 12 OS em pilha 3D ── */
-const OS=['v2-os-detalhe','v2-os-entrada','v2-os-fotos','v2-inspecao','v2-atendimento'];
+const OS=['os-fase1','os-fase2','os-fase3','os-fase4','os-fase5','os-fase6'];
 const deck=document.getElementById('osDeck'),osLis=[...document.querySelectorAll('#osSteps li')];
-const osW=OS.map(n=>{const w=document.createElement('div');w.className='win';w.innerHTML=`<div class="bar"><i></i><i></i><i></i><span>revisacarapp.com · ordem de serviço</span></div><div class="scr"><img src="img/${n}.webp" alt="Tela real da ordem de serviço"><span class="demo">tela real · dados de demonstração</span></div>`;deck.appendChild(w);return w});
+const osW=OS.map(n=>{const w=document.createElement('div');w.className='win';w.innerHTML=`<div class="bar"><i></i><i></i><i></i><span>revisacarapp.com · ordem de serviço</span></div><div class="scr"><img src="img/${n}.webp" alt="Tela real da ordem de serviço"><span class="demo">tela real · conta de teste</span></div>`;deck.appendChild(w);return w});
 function osTo(k){osLis.forEach((l,i)=>l.classList.toggle('act',i===k));
   osW.forEach((w,i)=>{const d=i-k;w.style.zIndex=10-Math.abs(d);
     if(d<0){w.style.transform=`translate3d(-70%,40px,-200px) rotateY(28deg)`;w.style.opacity=0}
@@ -1191,15 +1477,16 @@ hooks['s-ins']={enter(){sysI=0;sysT=setInterval(()=>{sys.forEach((s,i)=>s.classL
 const mB=[...document.querySelectorAll('#modList button')],mS=document.getElementById('modScr'),mT=document.getElementById('modTxt');let mI=0,mTm;
 const mImgs=mB.map(b=>{const im=new Image();im.src='img/'+b.dataset.i+'.webp';im.alt='Tela real: '+b.textContent.replace(/^\d+/,'');im.draggable=false;mS.insertBefore(im,mS.firstChild);return im});
 function mShow(i){mI=i;mB.forEach((b,j)=>b.classList.toggle('act',j===i));mImgs.forEach((im,j)=>im.classList.toggle('show',j===i));mT.textContent=mB[i].dataset.t}
-mB.forEach((b,i)=>b.onmouseenter=b.onclick=()=>{clearInterval(mTm);mShow(i)});mShow(0);
-hooks['s-mod']={enter(){mShow(0)},leave(){}};
+mB.forEach((b,i)=>b.onclick=()=>{if(scenes[cur]===mS.closest('.scene')){step=i;applySteps()}else mShow(i)});mShow(0);
+hooks['s-mod']={step(k){mShow(Math.min(k,mB.length-1))}};
 
 /* ── 15 cliente ── */
 const cT=[...document.querySelectorAll('#cliTabs button')],cImg=document.getElementById('cliImg');let cI=0,cTm;
 cT.forEach(b=>{const im=new Image();im.src='img/'+b.dataset.i+'.webp'});
 function cShow(i){cI=i;cT.forEach((b,j)=>b.classList.toggle('act',j===i));cImg.style.opacity=0;setTimeout(()=>{cImg.src='img/'+cT[i].dataset.i+'.webp';cImg.style.opacity=1},220)}
-cT.forEach((b,i)=>b.onclick=()=>{clearInterval(cTm);cShow(i)});
-hooks['s-cli']={enter(){cShow(0)},leave(){}};
+function cRun(){clearInterval(cTm);if(!reduce)cTm=setInterval(()=>cShow((cI+1)%cT.length),4200)}
+cT.forEach((b,i)=>b.onclick=()=>{cShow(i);cRun()});
+hooks['s-cli']={enter(){cShow(0);cRun()},leave(){clearInterval(cTm)}};
 
 /* ── 16 antes × depois ── */
 const cmp=document.getElementById('cmp');let drag=false,cA;
@@ -1208,13 +1495,15 @@ cmp.addEventListener('pointerdown',e=>{drag=true;cmp.setPointerCapture(e.pointer
 cmp.addEventListener('pointermove',e=>{if(drag)setP(e.clientX)});cmp.addEventListener('pointerup',()=>drag=false);
 hooks['s-cmp']={enter(){if(reduce){cmp.style.setProperty('--p',50);return}const a=performance.now();(function f(t){const p=Math.min(1,(t-a)/2000),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;cmp.style.setProperty('--p',92-42*e);if(p<1)cA=requestAnimationFrame(f)})(a)},leave(){cancelAnimationFrame(cA)}};
 
-/* ── 17 arquitetura ── */
-const AT=['<b>React</b> monta a tela com componentes e atualiza só o que mudou. <b>Vite</b> faz o build. <b>TypeScript</b> pega erro antes de rodar.',
- '<b>Django REST Framework</b>, em <b>Python</b>, recebe cada pedido da tela, aplica as regras da oficina e as permissões e responde.',
- '<b>PostgreSQL</b> no <b>Supabase</b> guarda clientes, carros, OS, orçamentos, histórico e notificações, tudo relacionado.',
+/* ── 21 arquitetura ── */
+const AT=['<b>React</b> monta as telas: o painel da oficina e o app do dono do carro. Feito com Vite e TypeScript.',
+ '<b>Django REST</b>, em Python, recebe cada pedido da tela, aplica as regras da oficina e confere a permissão de quem pediu.',
+ '<b>PostgreSQL</b>, no Supabase, guarda clientes, carros, ordens de serviço, orçamentos e histórico, tudo ligado.',
  'O código fica no <b>GitHub</b>; o <b>Render</b> publica cada atualização. O sistema está no ar em <b>revisacarapp.com</b>.'];
-const nodes=[...document.querySelectorAll('.s-arch .node')];
-nodes.forEach(n=>n.onclick=()=>{nodes.forEach(x=>x.classList.toggle('act',x===n));document.getElementById('archTxt').innerHTML=AT[+n.dataset.k]});
+const nodes=[...document.querySelectorAll('.s-arch .node')];let nI=0,nT;
+function nShow(k){nI=k;nodes.forEach((x,i)=>x.classList.toggle('act',i===k));document.getElementById('archTxt').innerHTML=AT[k]}
+nodes.forEach((n,i)=>n.onclick=()=>{nShow(i);clearInterval(nT)});
+hooks['s-arch']={enter(){nShow(0);clearInterval(nT);if(!reduce)nT=setInterval(()=>nShow((nI+1)%4),4500)},leave(){clearInterval(nT)}};
 
 /* ── 19 cronograma: onda ── */
 const MO=[['Fev','fundação da ideia'],['Mar','pesquisa e validação'],['Abr','requisitos e planejamento'],['Mai','protótipos e tecnologias'],['Jun','primeiras telas e testes'],['Jul','últimas telas e QA'],['Ago','correções e refinamento'],['Set','homologação e hospedagem'],['Out','monitoramento'],['Nov','defesa do TCC']];
@@ -1231,19 +1520,46 @@ MO.forEach(([m,t],i)=>{const [x,y]=pts[i];const el=document.createElement('div')
 const FN=['Carlos Eduardo','Cauã Dias','João Victor','Henrique Jardim','Guilherme Barros','Pablo Leoni','Ygor de Araújo','Lucas Bertoli'];
 const fin=document.getElementById('finFaces');
 FN.forEach((n,i)=>{const fg=document.createElement('figure');fg.style.setProperty('--i',i);fg.innerHTML=`<img src="img/team${i}.webp" alt="${n}"><figcaption>${n}</figcaption>`;fin.appendChild(fg)});
+
+
+
+/* ── cenas novas 30/11 ── */
+const exR=[[.154,.111],[.285,.118],[.415,.136],[.569,.062],[.649,.277],[.934,.066]];
+const exL=[...document.querySelectorAll('#exL li')],exH=document.getElementById('exH');
+hooks['s-cexp']={step(k){exL.forEach((l,i)=>l.classList.toggle('act',i===k-1));document.getElementById('exL').classList.toggle('all',k===7||k===0);
+  const r=exR[k-1];if(!r){exH.classList.remove('in');return}exH.style.top=(r[0]*100)+'%';exH.style.height=(r[1]*100)+'%';exH.classList.add('in')}};
+exL.forEach((l,i)=>l.onclick=()=>{step=i+1;applySteps();autoArm()});
+const s2=[...document.querySelectorAll('.s-scrum2 .st')];
+hooks['s-scrum2']={step(k){s2.forEach((x,i)=>{x.classList.toggle('act',i===k-1);x.classList.toggle('done',i<k-1)})}};
+const flR=[...document.querySelectorAll('#flR>div')];
+hooks['s-cflow']={step(k){flR.forEach((x,i)=>{x.classList.toggle('act',i===k-1);x.classList.toggle('done',i<k-1)})}};
+const inF=[...document.querySelectorAll('#inF>div')];
+hooks['s-cint']={step(k){inF.forEach((x,i)=>x.classList.toggle('act',i===k-1))}};
 const areas=[...document.querySelectorAll('#areas button')],names=document.getElementById('names');
 areas.forEach(b=>b.onclick=()=>{areas.forEach(x=>x.classList.toggle('act',x===b));const a=b.dataset.a;names.classList.toggle('f',!!a);[...names.children].forEach(p=>p.classList.toggle('hit',!!a&&p.dataset.a.split(' ').includes(a)))});
-
 /* ── MODO APRESENTADOR (P) ── */
 const NOTES={
+'s-doc':['A documentação oficial registra o projeto do problema aos testes. O QR abre o PDF completo.','Seis partes: contexto e pesquisa, identidade, método, requisitos, modelagem, desenvolvimento e testes, mais os apêndices.'],
+'s-scrum':['Usamos Scrum na prática. Cada → mostra uma etapa: levantamento com o cliente, backlog, tarefas no ClickUp, divisão por habilidade, acompanhamento e validação com o cliente.'],
+'s-scrum2':['Este é um modelo didático de um ciclo Scrum, com exemplos do RevisaCar. As etapas se acendem sozinhas.','Backlog, planejamento, sprint backlog, desenvolvimento, acompanhamento e incremento; depois começa outro ciclo.'],
+'s-cexp':['A tela inicial do app do cliente. O destaque passa sozinho por cada área.'],
+'s-cf1':['Saúde do veículo e manutenções programadas.'],
+'s-cf2':['Orçamentos item por item; o cliente responde pelo link que a oficina envia. À direita, a mesma etapa no sistema da oficina.'],
+'s-cf3':['Histórico de serviços por quilometragem e documentos do carro.'],
+'s-cf4':['Notificações (também no celular) e vários carros na mesma conta.'],
+'s-cdev':['Próximos recursos: telas já desenhadas, ainda sem ligação com o sistema da oficina. Não falar que já funcionam.'],
+'s-cflow':['Agendar em 4 passos, passando sozinho. O pedido entra na agenda da oficina.'],
+'s-cint':['Dois apps, um banco: cada um com sua API. Três integrações: convite, agendamento e orçamento.'],
+'s-cben':['Benefícios para o cliente e para a oficina.'],
+
 's-open':['Somos a Verenna Digital: oito alunos da ETEC Paulistano.','Nosso slogan resume o que fazemos: transformar problemas em soluções digitais.','Hoje apresentamos o RevisaCar. (clique na tela para o sinal de sonar)'],
 's-name':['Verenna vem de Verena, nome germânico: “a verdade”, “a sincera”, “a que fala a verdade”.','Também consideramos Verus. O segundo “n” deu estética e originalidade. (→ o n cai)','O nome é a nossa promessa. (→ frase final)'],
-'s-pod':['A orca é um dos animais mais inteligentes e organizados do oceano: vive em grupo, protege a família, caça com estratégia.','Cada → revela um pilar: inteligência aplicada à tecnologia, segurança e proteção de dados, trabalho em equipe, estratégia e inovação, lealdade e parcerias sólidas.'],
+'s-pod':['A orca é um dos animais mais inteligentes e organizados do oceano: vive em grupo, protege a família, caça com estratégia.','Cada → revela um pilar: inteligência aplicada à tecnologia, segurança e proteção de dados, trabalho em equipe, estratégia e inovação, lealdade e parcerias sólidas.','Mais um →: os pilares saem e aparece a proporção áurea. O retângulo de ouro e a espiral de Fibonacci se encaixam no corpo da orca, com o centro no olho: a mesma proporção usada em obras de arte.'],
 's-col':['White Smoke: leveza. Coral Red: energia, e rompe com o azul padrão do mercado de tecnologia. Obsidian Black: autoridade e profundidade.','Cada → abre uma cor.'],
 's-two':['Verenna é a empresa; RevisaCar é o produto. Marcas da mesma família, com identidades separadas.','Logo do RevisaCar: carro + lupa = vistoria e análise técnica, em versões vermelha, preta e branca.'],
 's-chaos':['Muitas oficinas pequenas e médias ainda controlam tudo em papel, planilha e WhatsApp.','Consequência: informação perdida, retrabalho e decisão sem dados. (→ três palavras, depois a corrente)'],
 's-orig':['O problema veio da vivência no SENAI, do cliente e de visitas à oficina.','O cliente já tinha usado o Chave Dez: caro e não atendia. Voltou para o Excel.'],
-'s-res':['Pesquisa de campo com 53 estabelecimentos.','15 não usam sistema mas querem; 10 não usam e não querem; 28 já usam.','43 de 53 usam ou querem um sistema; quem usa reclama de limitações e custo.'],
+'s-res':['O contador começa em 0 e soma a cada →: 15 querem um sistema, +10 não querem (25), +28 já usam (53).','43 de 53 usam ou querem um sistema; quem usa reclama de limitações e custo.'],'_res_old':['Pesquisa de campo com 53 estabelecimentos.','15 não usam sistema mas querem; 10 não usam e não querem; 28 já usam.','43 de 53 usam ou querem um sistema; quem usa reclama de limitações e custo.'],
 's-o3l':['Nosso cliente real: Oficina 3L, de Lucas Andrelo dos Santos.','2 mecânicos, cerca de 7 carros por semana, linha leve, atendimento presencial em Franco da Rocha.'],
 's-work':['O serviço é bom; a gestão era o problema.','Tudo em planilhas do Excel, orçamentos e avisos por WhatsApp e telefone, informações se perdendo.'],
 's-pub':['Nosso público: oficinas pequenas e médias, e o dono do carro.','Ouvimos oficinas da região, o SENAI e um formulário online.','(→) O achado: muitos tentaram um sistema e abandonaram por custo, falta de simplicidade e falta de funções essenciais.'],
@@ -1253,18 +1569,18 @@ const NOTES={
 's-viab':['Estudo de viabilidade: desenvolvimento viável, custos baixos e prazo adequado.','Cada → carimba uma: técnica, legal (LGPD) e operacional.'],
 's-tools':['WhatsApp com 3 grupos, um deles com o cliente para aprovar cada etapa.','ClickUp a pedido da orientadora, dividido por área. GitHub para código, versões e deploy automático.'],
 's-rev':['Apresentamos o RevisaCar: sistema de gestão para oficinas mecânicas.','Já está no ar em revisacarapp.com. (→ a tela sobe)','Objetivos: controle financeiro, estoque, ordens de serviço e clientes num só lugar.'],
-'s-anat':['A primeira tela do dia: “Hoje”.','Cada →: resumo do dia, carros na oficina agora, agenda de hoje e o que precisa de atenção.'],
-'s-os':['O caminho de uma OS em 5 passos: abrir, ficha de entrada, fotos obrigatórias, inspeção e quadro de atendimento.','Depois de concluída, a OS não pode mais ser alterada: integridade dos dados.'],
-'s-ins':['Checklist por sistema do carro: motor, frenagem, suspensão, elétrico, transmissão, pneus, carroceria, interior e personalizada.','Cada item: OK, Atenção, Crítico ou N/A. O encerramento tem assinatura e gera o PDF.'],
-'s-mod':['Dez módulos integrados.','Cliente se liga a veículo, agendamento e OS; a OS alimenta o painel e o financeiro. (passe o mouse na lista)'],
+'s-anat':['A primeira tela do dia: “Hoje”. O zoom passa sozinho, um campo por vez (5 s cada); → adianta.','Resumo do dia, carros na oficina agora, agenda de hoje, o que precisa de você e as ações rápidas.'],'_anat_old':['A primeira tela do dia: “Hoje”.','Cada →: resumo do dia, carros na oficina agora, agenda de hoje e o que precisa de atenção.'],
+'s-os':['A OS segue 6 fases, como no sistema: entrada, diagnóstico, orçamento, aprovação, execução e fechamento. Cada → avança uma fase.','Concluída, a OS não pode mais ser alterada: o histórico fica íntegro.'],
+'s-ins':['No diagnóstico, a inspeção é feita sistema por sistema. Cada item: OK, Atenção, Crítico ou N/A.','Item crítico pede observação, que vai para o orçamento.'],
+'s-mod':['Dez módulos integrados. Cada → do passador mostra o próximo módulo.','Cliente se liga a veículo, agendamento e OS; a OS alimenta o painel e o financeiro.'],
 's-cli':['O dono do carro também tem o app: é um PWA, instala sem loja.','Vê o orçamento item por item e aprova ou recusa; agenda em 4 passos; acompanha a saúde do carro. Até pelo link, sem instalar.','Prioridade do projeto: aumentar a confiança do cliente.'],
 's-cmp':['Arraste a alça ao vivo: antes, papel e mensagem solta; depois, a oficina num lugar só.'],
 's-arch':['Três camadas: React com Vite e TypeScript; API em Django REST; PostgreSQL no Supabase; publicado no Render a partir do GitHub.','Acesso por papel (RBAC), login separado de dono e funcionário, LGPD e escapeHtml() no PDF.'],
-'s-qa':['Plano de testes com 41 casos em 16 tipos de teste. 28 executados, todos aprovados, nenhuma reprovação.','Faltam 13: compatibilidade, carga, acessibilidade e instalação.','3 bugs de layout em telas secundárias, 2 já corrigidos. Teste de fumaça a cada publicação desde junho, sem falha bloqueante. Trabalhamos com Scrum.'],
+'s-qa':['1.183 testes automatizados no backend, todos passando, contados e rodados no código publicado em 30/11.','Plano de testes com 600 casos: 478 realizados, 36 com execução parcial e 86 ainda não executados.'],'_qa_old':['Plano de testes com 41 casos em 16 tipos de teste. 28 executados, todos aprovados, nenhuma reprovação.','Faltam 13: compatibilidade, carga, acessibilidade e instalação.','3 bugs de layout em telas secundárias, 2 já corrigidos. Teste de fumaça a cada publicação desde junho, sem falha bloqueante. Trabalhamos com Scrum.'],
 's-tl':['Fevereiro a novembro de 2026. (→ a orca nada a linha do tempo)','Fundação, pesquisa, requisitos, protótipos, telas, QA, correções, homologação, monitoramento e a defesa hoje.'],
-'s-team':['Oito pessoas em cinco frentes, com orientação da Prof.ª Pamela Andrelo. Cada um se apresenta pela sua frente.','Clique nas frentes para destacar quem fez o quê.'],
+'s-team':['Oito pessoas em cinco frentes, com orientação da Prof.ª Pamela Andrelo. Cada um se apresenta pela sua frente.','Clique nas frentes para destacar quem fez o quê.'],'_team_old':['Oito pessoas em cinco frentes, com orientação da Prof.ª Pamela Andrelo. Cada um se apresenta pela sua frente.','Clique nas frentes para destacar quem fez o quê.'],
 's-ig':['A Verenna também se comunica: @verenna.digital.','Em 30 dias: 1.940 visualizações, 679 contas alcançadas, 75 seguidores. O post mais visto teve 825 visualizações.'],
-'s-end':['Um problema real, confirmado com 53 estabelecimentos.','Uma solução prática, com tecnologia aplicada à gestão e base para crescer.','Próximos passos: uso diário na Oficina 3L, novas oficinas e executar os 13 casos de teste pendentes.'],
+'s-end':['Um problema real, uma solução completa, tecnologia com cuidado e um produto pronto para crescer.','Próximos passos: novas parcerias estratégicas, mais alcance no marketing, evolução das funcionalidades e mais oficinas usando o RevisaCar.'],'_end_old':['Um problema real, confirmado com 53 estabelecimentos.','Uma solução prática, com tecnologia aplicada à gestão e base para crescer.','Próximos passos: uso diário na Oficina 3L, novas oficinas e executar os 13 casos de teste pendentes.'],
 's-fin':['Obrigado. Abrir para perguntas.','Se pedirem demo: revisacarapp.com.']
 };
 const SPEAK={'s-open':'João Victor','s-name':'Henrique Jardim','s-pod':'Henrique Jardim','s-col':'Lucas Bertoli','s-two':'Lucas Bertoli','s-chaos':'Cauã Dias','s-orig':'Cauã Dias','s-res':'Carlos Eduardo (Cadu)','s-o3l':'Guilherme Barros','s-work':'Guilherme Barros','s-pub':'Carlos Eduardo (Cadu)','s-rev':'João Victor','s-obj':'João Victor','s-anat':'Pablo Leoni','s-os':'Guilherme Barros','s-ins':'Ygor de Araújo','s-mod':'Pablo Leoni','s-cli':'Lucas Bertoli','s-cmp':'Henrique Jardim','s-diff':'Henrique Jardim','s-quote':'Guilherme Barros','s-arch':'Pablo Leoni','s-viab':'Ygor de Araújo','s-qa':'Cauã Dias','s-tl':'Carlos Eduardo (Cadu)','s-tools':'Carlos Eduardo (Cadu)','s-team':'Ygor de Araújo','s-ig':'Lucas Bertoli','s-end':'João Victor','s-fin':'João Victor (todos de pé)'};
